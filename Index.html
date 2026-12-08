@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>語言治療系｜聖誕聚餐報名</title>
+  <style>
+    :root{--pine:#174b3b;--berry:#a83243;--gold:#d6b56d;--ink:#28352f;--muted:#718078;--line:#e8e5da}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 14px;color:var(--ink);font-family:Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:linear-gradient(145deg,#edf3ed,#fbf6eb 55%,#f4e9e2)}
+    .wrap{width:min(100%,720px);margin:auto}.hero{padding:38px 24px 30px;text-align:center;color:#fffdf6;background:linear-gradient(135deg,#10382d,var(--pine));border-radius:22px 22px 0 0}
+    .eyebrow{margin:0 0 10px;color:#e8d49e;letter-spacing:.16em;font-size:11px}h1{margin:0;font-size:clamp(27px,5vw,38px);letter-spacing:.05em}.subtitle{color:#e4eee7;font-size:14px;line-height:1.8;margin:12px 0 0}
+    .card{padding:30px clamp(18px,6vw,46px) 38px;background:white;border-radius:0 0 22px 22px;box-shadow:0 18px 50px #23392c1c}
+    .intro{margin:0 0 22px;color:var(--muted);font-size:14px;line-height:1.8}.event{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;margin-bottom:24px;background:#fffaf0;border:1px solid #f0e8d7;border-radius:13px;font-size:13px;line-height:1.7}.event b{display:block;color:var(--pine);font-size:12px}
+    h2{display:flex;align-items:center;gap:10px;margin:26px 0 16px;color:var(--pine);font-size:16px}h2:after{content:"";height:1px;background:var(--line);flex:1}
+    .field{margin-bottom:18px}label,.question{display:block;margin-bottom:8px;font-weight:700;font-size:14px}.req{color:var(--berry)}
+    input[type=text],input[type=tel],select,textarea{width:100%;padding:12px 13px;border:1px solid #dcded7;border-radius:9px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+    textarea{min-height:82px;resize:vertical}.choices{display:flex;flex-wrap:wrap;gap:9px 12px}.choice{display:flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fffdf8;font-weight:400}
+    input[type=radio],input[type=checkbox]{accent-color:var(--pine)}.hint{font-size:12px;color:var(--muted);margin-top:6px}
+    button{width:100%;margin-top:20px;padding:15px;border:0;border-radius:11px;background:var(--berry);color:white;font-size:15px;font-weight:700;letter-spacing:.06em;cursor:pointer}
+    button:disabled{opacity:.6;cursor:wait}#notice{display:none;margin-top:16px;padding:13px;border-radius:9px;font-size:14px;line-height:1.7}#notice.ok{display:block;background:#edf5ef;color:var(--pine)}#notice.err{display:block;background:#fff0ef;color:#9b2936}
+    .foot{text-align:center;color:var(--muted);font-size:11px;line-height:1.7;margin:18px 0 0}
+    @media(max-width:500px){.event{grid-template-columns:1fr}.hero{padding:30px 16px}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <p class="eyebrow">DEPARTMENT OF SPEECH-LANGUAGE PATHOLOGY</p>
+    <h1>語言治療系<br>聖誕聚餐</h1>
+    <p class="subtitle">叮叮噹～一起吃美食、交換歡笑，<br>讓今年的聖誕節留下溫暖回憶！</p>
+    <div style="color:#e8d49e;margin-top:15px;letter-spacing:.5em">✧ ❄ ✧</div>
+  </header>
+  <form class="card" id="signupForm">
+    <p class="intro">親愛的同學與老師，歡迎一起參加聖誕聚餐！請填寫以下資料，方便活動統計與餐點安排。</p>
+    <div class="event">
+      <div><b>活動日期</b>請填入活動日期</div><div><b>活動時間</b>請填入活動時間</div>
+      <div><b>活動地點</b>請填入餐廳／地點</div><div><b>報名截止</b>請填入截止日期</div>
+    </div>
+    <h2>🎄 基本資料</h2>
+    <div class="field"><label for="name">姓名 <span class="req">*</span></label><input id="name" name="name" type="text" maxlength="80" required placeholder="請輸入姓名"></div>
+    <div class="field"><label for="studentClass">年級／身分 <span class="req">*</span></label>
+      <select id="studentClass" required><option value="">請選擇</option><option>大一</option><option>大二</option><option>大三</option><option>大四</option><option>研究生</option><option>老師／系上同仁</option><option>其他</option></select></div>
+    <div class="field"><label for="phone">聯絡電話</label><input id="phone" type="tel" maxlength="40" placeholder="選填"></div>
+    <h2>✨ 出席意願</h2>
+    <div class="field"><span class="question">是否參加本次聖誕聚餐？ <span class="req">*</span></span><div class="choices">
+      <label class="choice"><input type="radio" name="attendance" value="參加" required> 當然要參加！</label>
+      <label class="choice"><input type="radio" name="attendance" value="不克參加"> 這次不克參加</label></div></div>
+    <div class="field"><label for="guests">同行人數（不含自己）</label><select id="guests"><option>0</option><option>1</option><option>2</option><option>3</option><option>4 人以上</option></select></div>
+    <h2>🍽️ 餐點需求</h2>
+    <div class="field"><span class="question">飲食需求（可複選）</span><div class="choices">
+      <label class="choice"><input type="checkbox" name="diet" value="一般飲食"> 一般飲食</label>
+      <label class="choice"><input type="checkbox" name="diet" value="素食"> 素食</label>
+      <label class="choice"><input type="checkbox" name="diet" value="不吃牛"> 不吃牛</label>
+      <label class="choice"><input type="checkbox" name="diet" value="不吃豬"> 不吃豬</label>
+      <label class="choice"><input type="checkbox" name="diet" value="食物過敏"> 食物過敏</label></div></div>
+    <div class="field"><label for="allergy">過敏或其他飲食備註</label><textarea id="allergy" maxlength="500" placeholder="例如：堅果過敏、需要全素餐點……"></textarea></div>
+    <h2>🎁 聖誕小活動</h2>
+    <div class="field"><span class="question">是否有意願參加交換禮物？</span><div class="choices">
+      <label class="choice"><input type="radio" name="gift" value="參加"> 想一起玩！</label>
+      <label class="choice"><input type="radio" name="gift" value="不參加"> 這次先 pass</label>
+      <label class="choice"><input type="radio" name="gift" value="視規則而定"> 想先知道活動規則</label></div></div>
+    <div class="field"><label for="message">其他想說的話／建議</label><textarea id="message" maxlength="1000" placeholder="有任何需求或活動建議，都歡迎告訴我們！"></textarea></div>
+    <button id="submitBtn" type="submit">送出報名資料　✦</button>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <p class="foot">MERRY CHRISTMAS & HAPPY NEW YEAR<br>期待與你一起度過充滿笑聲的聖誕時光 ♡</p>
+  </form>
+</main>
+<script>
+document.getElementById('signupForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const attendance = document.querySelector('input[name="attendance"]:checked');
+  if (!attendance) return;
+  const data = {
+    name: document.getElementById('name').value.trim(),
+    studentClass: document.getElementById('studentClass').value,
+    phone: document.getElementById('phone').value.trim(),
+    attendance: attendance.value,
+    guests: document.getElementById('guests').value,
+    diet: [...document.querySelectorAll('input[name="diet"]:checked')].map(x => x.value),
+    allergy: document.getElementById('allergy').value.trim(),
+    gift: document.querySelector('input[name="gift"]:checked')?.value || '',
+    message: document.getElementById('message').value.trim()
+  };
+  const btn = document.getElementById('submitBtn'), notice = document.getElementById('notice');
+  btn.disabled = true; btn.textContent = '資料送出中……'; notice.className = ''; notice.style.display = 'none';
+  if (typeof google === 'undefined' || !google.script || !google.script.run) {
+    showError('請使用主辦人提供的正式報名網址開啟，直接預覽 HTML 檔無法儲存資料。');
+    return;
+  }
+  google.script.run.withSuccessHandler(function(result) {
+    notice.textContent = result.message || '報名成功！';
+    notice.className = 'ok'; notice.style.display = 'block';
+    document.getElementById('signupForm').reset();
+    btn.disabled = false; btn.textContent = '送出報名資料　✦';
+    notice.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }).withFailureHandler(function(error) {
+    showError(error && error.message ? error.message : '送出失敗，請稍後再試。');
+  }).submitRegistration(data);
+  function showError(message) {
+    notice.textContent = message; notice.className = 'err'; notice.style.display = 'block';
+    btn.disabled = false; btn.textContent = '送出報名資料　✦';
+  }
+});
+</script>
+</body>
+</html>
